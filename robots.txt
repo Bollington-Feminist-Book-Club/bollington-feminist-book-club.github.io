@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bollington-feminist-book-club.github.io/sitemap.xml
