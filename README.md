@@ -150,6 +150,10 @@ To refresh the copy now: GitHub → **Actions** → **Deploy Jekyll…** → **R
 
 Scripts and styles are stamped with the version being published, so browsers keep them until the next publish rather than re-downloading them.
 
+## Licence
+
+Copyright © 2026 Xènia Pérez Sitjà. All rights reserved – see [LICENSE](LICENSE). Book covers, synopses and member photos belong to their respective owners.
+
 ## Credits
 
 Built by Xènia Pérez Sitjà with help from Claude (Anthropic).
