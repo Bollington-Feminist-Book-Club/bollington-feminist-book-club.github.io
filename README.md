@@ -149,3 +149,7 @@ Pages show this copy straight away, then quietly check Baserow and update if any
 To refresh the copy now: GitHub → **Actions** → **Deploy Jekyll…** → **Run workflow**.
 
 Scripts and styles are stamped with the version being published, so browsers keep them until the next publish rather than re-downloading them.
+
+## Credits
+
+Built by Xènia Pérez Sitjà with help from Claude (Anthropic).
