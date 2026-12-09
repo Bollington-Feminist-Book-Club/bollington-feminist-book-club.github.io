@@ -160,8 +160,12 @@ for (const m of members) {
 }
 for (const f of fs.readdirSync(PHOTO_DIR)) if (f.endsWith(".jpg") && !keepPhotos.has(f)) fs.unlinkSync(path.join(PHOTO_DIR, f));
 
+// Only these member fields reach the public site, whatever the Baserow view happens to share
+const MEMBER_FIELDS = ["id", "order", "Username", "Joined Date", "Catalogue", "Profile photo", "__photo"];
+const publicMemberRows = members.map((m) => Object.fromEntries(MEMBER_FIELDS.filter((k) => k in m).map((k) => [k, m[k]])));
+
 fs.mkdirSync(path.dirname(SNAPSHOT), { recursive: true });
-fs.writeFileSync(SNAPSHOT, JSON.stringify({ catalogue, borrowings, ratings, members }));
+fs.writeFileSync(SNAPSHOT, JSON.stringify({ catalogue, borrowings, ratings, members: publicMemberRows }));
 const ids = new Set(catalogue.map((r) => String(r.id)));
 for (const m of members) ids.add(`member:${m.id}`);
 for (const id of Object.keys(sources)) if (!ids.has(id)) delete sources[id];
